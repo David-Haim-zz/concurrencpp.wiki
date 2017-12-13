@@ -1,0 +1,47 @@
+# `concurrencpp::future<T>`
+
+_**General notes:**_<br/>
+1. All memory allocations done from this object are from and to a memory pool for better performance.
+
+
+_**changes from the standard:**_
+1. this future doesn't block on destruction. if the futuristic value/exception isn't extracted via get() / then() / co_await, it's lost.
+2. this future doesn't exhibit any undefined behavior when "empty". if this future doesn't hold any sate and is accessed, it will throw std::future_error exception.
+3. this future supports the `future::then` method.
+4. this future supports co_await operations.
+	
+
+_**Method description:**_
+
+`future() noexcept = default;`
+
+Default constructor. builds empty future with no associated state. this future can be "filled" by assigning non empty future to it. 
+
+**May throw:**
+	This method never throws.
+
+**Return Value:**
+		this method doesn't return any value. 
+		
+		
+`future(future&& rhs) noexcept = default;`
+
+Move constructor. transfers the associated state of `rhs` into this future, leaving `rhs` empty. 
+	
+**May throw:**
+	This method never throws.
+
+**Return Value:**
+		this method doesn't return any value. 
+
+	
+`future& operator = (future&& rhds) noexcept = default;`
+	
+Move assignment operator.  transfers the associated state of `rhs` into this future, leaving `rhs` empty. 
+if `*this` holds an associated state, it's deleted and lost (as the associated state is reference-counted, it's still valid to set an asynchronous value/exception to it by the equivilant `concurrencpp::promise`). 
+
+**May throw:**
+	This method never throws.
+
+**Return Value:**
+		this method doesn't return any value. 
