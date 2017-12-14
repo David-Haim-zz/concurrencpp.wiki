@@ -72,7 +72,7 @@ This method never throws.
 
 `void wait()`
 	
-Waits for the asynchronous result or exception to be set. if `*this` refers to a deferred task (by calling `concurrencpp::async` with the right flag), it is executed synchronously. if the asynchronous result or exception are not set yet, the calling thread blocks until one of them is set.
+Waits for the asynchronous result or exception to be set. if `*this` refers to a deferred task (by calling `concurrencpp::async` with the right flag), it is executed synchronously. if the asynchronous result or exception are not set yet, the calling thread blocks until one of them is set. if the asynchronous result or exceptions is set, the function returns immediately. 
 
 **May throw:**<br/>
 * `std::future_error` if `*this` doesn't hold an associated state.
@@ -81,3 +81,22 @@ Waits for the asynchronous result or exception to be set. if `*this` refers to a
 
 **Return Value:**<br/>
 this method doesn't return any value. 
+
+
+
+	
+***
+
+`::std::future_status wait_for(std::chrono::duration<duration_unit, ratio> duration) const`
+	
+Waits for the asynchronous result or exception to be set for a period of `duration`. 
+* if `*this` refers to a deferred task (by calling `concurrencpp::async` with the right flag), the function immediately  returns `::std::future_status::deferred`.
+* if the asynchronous value/exception is already set, the function immediately returns `::std::future_status::ready`
+* if the asynchronous result or exception are not set yet, the calling thread blocks for a maximum period of `duration`. If within that time, the asynchronous value/exception is set, the function returns early with the value of `::std::future_status::ready`. otherwise, the function blocks for a period of `duration` and eventually returns the value of `std::future_status::timeout`.
+
+**May throw:**<br/>
+* `std::future_error` if `*this` doesn't hold an associated state.
+* `std::system_error` if the underlying `std::condition_variable` could not be awaited on.
+
+**Return Value:**<br/>
+any of the possible values of `::std::future_status`. 
