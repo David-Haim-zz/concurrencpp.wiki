@@ -1,5 +1,3 @@
-# `concurrencpp::future<T>`
-
 _**General notes:**_<br/>
 1. All memory allocations done from this object are from and to a memory pool for better performance.
 
