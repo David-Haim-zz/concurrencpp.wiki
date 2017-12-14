@@ -13,6 +13,8 @@ _**changes from the standard:**_
 
 _**Method description:**_
 
+***
+
 `future() noexcept = default;`
 
 Default constructor. builds empty future with no associated state. this future can be "filled" by assigning non empty future to it. 
@@ -24,6 +26,8 @@ Default constructor. builds empty future with no associated state. this future c
 		this method doesn't return any value. 
 		
 		
+***
+
 `future(future&& rhs) noexcept = default;`
 
 Move constructor. transfers the associated state of `rhs` into this future, leaving `rhs` empty. 
@@ -35,7 +39,9 @@ Move constructor. transfers the associated state of `rhs` into this future, leav
 		this method doesn't return any value. 
 
 	
-`future& operator = (future&& rhds) noexcept = default;`
+***
+
+`future& operator = (future&& rhs) noexcept = default;`
 	
 Move assignment operator.  transfers the associated state of `rhs` into this future, leaving `rhs` empty. 
 if `*this` holds an associated state, it's deleted and lost (as the associated state is reference-counted, it's still valid to set an asynchronous value/exception to it by the equivilant `concurrencpp::promise`). 
