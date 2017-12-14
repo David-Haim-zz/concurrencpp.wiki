@@ -51,3 +51,17 @@ This method never throws.
 
 **Return Value:**<br/>
 return `*this`
+
+
+	
+***
+
+`bool valid() const noexcept`
+	
+Checks if `*this` holds an associated state. if so, one can call `get`,`wait`,`wait_for`,`then` and `co_await` safety on the future. if not, an `std::future_error` is thrown. 
+
+**May throw:**<br/>
+This method never throws.
+
+**Return Value:**<br/>
+`true` if *this` holds an associated state, `false` otherwise.
