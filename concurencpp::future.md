@@ -19,11 +19,11 @@ _**Method description:**_
 
 Default constructor. builds empty future with no associated state. this future can be "filled" by assigning non empty future to it. 
 
-**May throw:**
-	This method never throws.
+**May throw:**<br/>
+This method never throws.
 
-**Return Value:**
-		this method doesn't return any value. 
+**Return Value:**<br/>
+this method doesn't return any value. 
 		
 		
 ***
@@ -32,11 +32,11 @@ Default constructor. builds empty future with no associated state. this future c
 
 Move constructor. transfers the associated state of `rhs` into this future, leaving `rhs` empty. 
 	
-**May throw:**
-	This method never throws.
+**May throw:**<br/>
+This method never throws.
 
-**Return Value:**
-		this method doesn't return any value. 
+**Return Value:**<br/>
+this method doesn't return any value. 
 
 	
 ***
@@ -46,8 +46,8 @@ Move constructor. transfers the associated state of `rhs` into this future, leav
 Move assignment operator.  transfers the associated state of `rhs` into this future, leaving `rhs` empty. 
 if `*this` holds an associated state, it's deleted and lost (as the associated state is reference-counted, it's still valid to set an asynchronous value/exception to it by the equivilant `concurrencpp::promise`). 
 
-**May throw:**
-	This method never throws.
+**May throw:**<br/>
+This method never throws.
 
-**Return Value:**
-		this method doesn't return any value. 
+**Return Value:**<br/>
+return `*this`
