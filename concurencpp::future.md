@@ -87,6 +87,7 @@ this method doesn't return any value.
 	
 ***
 
+`template<class duration_unit, class ratio>`<br/>
 `::std::future_status wait_for(std::chrono::duration<duration_unit, ratio> duration) const`
 	
 Waits for the asynchronous result or exception to be set for a period of `duration`. 
