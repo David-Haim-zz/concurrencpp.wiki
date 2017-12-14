@@ -114,3 +114,21 @@ Waits for the asynchronous result or exception to be set until `timeout_time` is
 
 **Return Value:**<br/>
 any of the possible values of `::std::future_status`. 
+	
+***
+
+`T get()`
+
+Returns the asynchronous value, if exists. re-throws the asynchronous exception, if exists. blocks until an asynchronous value or exception is set, otherwise.
+	
+* if `*this` refers to a deferred task (by calling `concurrencpp::async` with the right flag), the function executes the deferred task synchronously, returning its value, or letting an exception to propagate to the calling thread.  
+* if the asynchronous value/exception is already set, the function immediately returns it by using move semantics.
+* if the asynchronous result or exception are not set yet, the calling thread blocks until one of them is set. then the function returns the asynchronous value if exists, or re-throws the asynchronous exception otherwise.
+
+**May throw:**<br/>
+* `std::future_error` if `*this` doesn't hold an associated state.
+* `std::system_error` if the underlying `std::condition_variable` could not be awaited on.
+* if `*this` refers to some deferred task, any exception that may be thrown from that task.
+
+**Return Value:**<br/>
+the asynchronous value. 
