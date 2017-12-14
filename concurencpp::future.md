@@ -65,3 +65,19 @@ This method never throws.
 
 **Return Value:**<br/>
 `true` if *this` holds an associated state, `false` otherwise.
+
+
+	
+***
+
+`void wait()`
+	
+Waits for the asynchronous result or exception to be set. if `*this` refers to a deferred task (by calling `concurrencpp::async` with the right flag), it is executed synchronously. if the asynchronous result or exception are not set yet, the calling thread blocks until one of them is set.
+
+**May throw:**<br/>
+* `std::future_error` if `*this` doesn't hold an associated state.
+* `std::system_error` if the underlying `std::condition_variable` could not be awaited on.
+* if `*this` refers to some deferred task, any exception that may be thrown from that task.
+
+**Return Value:**<br/>
+this method doesn't return any value. 
