@@ -1,6 +1,6 @@
 _**General notes:**_<br/>
 1. All memory allocations done from this object are from and to a memory pool for better performance.
-
+2. Synchronization is done on this object using a fast recursive spinlock instead of the heavy `std::mutex`
 
 _**changes from the standard:**_
 1. this future doesn't block on destruction. if the futuristic value/exception isn't extracted via get() / then() / co_await, it's lost.
